@@ -389,7 +389,7 @@ jobs:
           shared-key: workspace
       - run: cd web && npm ci && npm run build
       - run: cargo build --release --locked -p kc-server -p example-hello
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: server-binaries
           # Both binaries: the suite's plugin checks are a SKIP without
@@ -607,7 +607,7 @@ jobs:
           Compress-Archive -Path $stage -DestinationPath "dist/$name.zip"
           Remove-Item -Recurse -Force dist/pkg
           Get-ChildItem dist | Format-Table Name, Length
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-release-assets
           path: dist/*
