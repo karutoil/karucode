@@ -413,7 +413,7 @@ jobs:
     needs: [server-binary]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: server-binaries
           path: target/release
@@ -743,7 +743,7 @@ jobs:
       # hard release gate.
       - name: fetch Windows artifacts (best effort)
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: windows-release-assets
           path: dist
